@@ -2,6 +2,8 @@
 
 The `secops-squad` command-line interface. Main entry point for all operations.
 
+Development and the CLI require Node.js 26 or newer. Run `npm run lint` to check the JavaScript sources with ESLint.
+
 ## Files
 
 | File | Purpose |

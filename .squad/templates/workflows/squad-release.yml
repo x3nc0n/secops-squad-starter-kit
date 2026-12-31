@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Run tests
         run: node --test test/*.test.cjs
@@ -63,10 +63,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          RELEASE_FLAGS=(--latest)
+          if [[ "${{ steps.version.outputs.version }}" == *-* ]]; then
+            RELEASE_FLAGS=(--prerelease --latest=false)
+          fi
           gh release create "${{ steps.version.outputs.tag }}" \
             --title "${{ steps.version.outputs.tag }}" \
             --generate-notes \
-            --latest
+            "${RELEASE_FLAGS[@]}"
 
       - name: Verify release
         if: steps.check_tag.outputs.exists == 'false'

@@ -14,7 +14,7 @@ Shared Node.js libraries that power the CLI and provide programmatic APIs.
 
 ## Requirements
 
-- **Node.js 18+** (graph-security uses native `fetch`)
+- **Node.js 26+** (graph-security uses native `fetch`)
 
 ## Testing
 

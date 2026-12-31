@@ -32,7 +32,9 @@ function isStarterKitRepo() {
       const gitConfig = fs.readFileSync(gitConfigPath, "utf8");
       if (gitConfig.includes("secops-squad-starter-kit")) return true;
     }
-  } catch {}
+  } catch {
+    // Continue with the package-based check.
+  }
 
   try {
     const pkgPath = path.join(process.cwd(), "package.json");
@@ -40,7 +42,9 @@ function isStarterKitRepo() {
       const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
       if (pkg.name === "@secops-squad/secops-squad-starter-kit") return true;
     }
-  } catch {}
+  } catch {
+    // No readable package metadata was found.
+  }
 
   return false;
 }
@@ -67,7 +71,6 @@ function discoverPersonas(rootDir) {
       const name = d.name;
       const readmePath = path.join(personasDir, name, "README.md");
       let description = "";
-      let hasFiles = false;
 
       if (fs.existsSync(readmePath)) {
         const content = fs.readFileSync(readmePath, "utf8");
@@ -80,7 +83,6 @@ function discoverPersonas(rootDir) {
             break;
           }
         }
-        hasFiles = true;
       }
 
       // Check if persona has the required files
@@ -205,7 +207,6 @@ function copyPersonaFiles(rootDir, personaName) {
 async function run(args) {
   // Find project root (where package.json lives)
   let rootDir = process.cwd();
-  const pkgPath = path.join(rootDir, "package.json");
 
   // Support --no-interactive mode with --persona flag
   const nonInteractive = args.includes("--no-interactive");

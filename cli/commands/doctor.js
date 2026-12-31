@@ -31,15 +31,14 @@ function execSafe(cmd) {
   }
 }
 
-function checkNodeVersion() {
-  const version = process.version;
+function checkNodeVersion(version = process.version) {
   const major = parseInt(version.slice(1).split(".")[0], 10);
-  if (major >= 18) {
-    return { status: "pass", message: `Node.js ${version} (>= 18 required)` };
+  if (major >= 26) {
+    return { status: "pass", message: `Node.js ${version} (>= 26 required)` };
   }
   return {
     status: "fail",
-    message: `Node.js ${version} — version 18+ required. Upgrade at https://nodejs.org`,
+    message: `Node.js ${version} — version 26+ required. Upgrade at https://nodejs.org`,
   };
 }
 
@@ -262,9 +261,8 @@ function checkSkills(rootDir) {
     return { status: "warn", message: "Skills: cannot check — no config file" };
   }
 
-  let config;
   try {
-    config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+    JSON.parse(fs.readFileSync(configPath, "utf8"));
   } catch {
     return { status: "warn", message: "Skills: cannot check — invalid config" };
   }
@@ -295,34 +293,9 @@ function checkSkills(rootDir) {
     }
   }
 
-  // Check if skill files exist in skills/ directories
-  const skillsDir = path.join(rootDir, "skills");
-  let found = 0;
-  let missing = 0;
-
-  for (const skillName of referenced) {
-    // Look for a matching file or directory in skills/
-    let exists = false;
-    if (fs.existsSync(skillsDir)) {
-      const subdirs = fs.readdirSync(skillsDir, { withFileTypes: true });
-      for (const sub of subdirs) {
-        if (!sub.isDirectory()) continue;
-        const skillFile = path.join(skillsDir, sub.name, `${skillName}.md`);
-        const skillDir = path.join(skillsDir, sub.name, skillName);
-        if (fs.existsSync(skillFile) || fs.existsSync(skillDir)) {
-          exists = true;
-          break;
-        }
-      }
-    }
-    // Skills are defined in skills.json — they may not have standalone files yet (Phase 1)
-    // Count as found since the skill definition exists
-    found++;
-  }
-
   return {
     status: "pass",
-    message: `Skills: ${found}/${referenced.size} referenced skills defined`,
+    message: `Skills: ${referenced.size}/${referenced.size} referenced skills defined`,
   };
 }
 
@@ -383,7 +356,7 @@ function checkKqlTemplates(rootDir) {
         errorCount++;
         errors.push(`${path.relative(rootDir, filePath)}: unmatched parentheses`);
       }
-    } catch (e) {
+    } catch {
       errorCount++;
       errors.push(`${path.relative(rootDir, filePath)}: read error`);
     }
@@ -468,4 +441,4 @@ async function run(args = []) {
   }
 }
 
-module.exports = { run };
+module.exports = { run, checkNodeVersion };

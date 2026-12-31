@@ -81,9 +81,9 @@ function getVersion() {
   try {
     const pkgPath = path.join(__dirname, "..", "package.json");
     const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-    return pkg.version || "0.1.0";
+    return pkg.version || "1.0.0-alpha.0";
   } catch {
-    return "0.1.0";
+    return "1.0.0-alpha.0";
   }
 }
 

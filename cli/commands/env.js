@@ -1,6 +1,5 @@
 "use strict";
 
-const path = require("path");
 const secops = require("../secops-config");
 
 // ANSI color helpers

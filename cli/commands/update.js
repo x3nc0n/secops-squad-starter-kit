@@ -37,8 +37,8 @@ function globToRegex(pattern) {
       .replace(/\*\*/g, "\x02")              // ** → placeholder B
       .replace(/\*/g, "[^/]*")               // * → non-slash segment
       .replace(/\?/g, "[^/]")                // ? → single non-slash char
-      .replace(/\x01/g, "(?:.+/)?")          // A → optional dir prefix
-      .replace(/\x02/g, ".*")                // B → any chars (incl. /)
+      .replaceAll("\x01", "(?:.+/)?")        // A → optional dir prefix
+      .replaceAll("\x02", ".*")              // B → any chars (incl. /)
     + "$";
   return new RegExp(regexStr);
 }
@@ -198,7 +198,7 @@ function loadManifest() {
   try {
     return JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
   } catch (err) {
-    throw new Error(`Failed to load framework manifest at ${MANIFEST_PATH}: ${err.message}`);
+    throw new Error(`Failed to load framework manifest at ${MANIFEST_PATH}: ${err.message}`, { cause: err });
   }
 }
 

@@ -4,7 +4,7 @@ Zero-dependency Node.js library for the [Okta Core API](https://developer.okta.c
 
 ## Requirements
 
-- **Node.js 18+** (uses native `fetch` and `crypto`)
+- **Node.js 26+** (uses native `fetch` and `crypto`)
 - Okta org with an API token or OAuth 2.0 service app
 
 ## Design Posture: Read-First
