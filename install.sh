@@ -55,7 +55,7 @@ check_command() {
 check_node_version() {
   if ! command -v node &>/dev/null; then
     echo -e "  ${RED}❌ Node.js not found${RESET}"
-    echo -e "     ${DIM}Install Node.js 18+: https://nodejs.org${RESET}"
+    echo -e "     ${DIM}Install Node.js 26+: https://nodejs.org${RESET}"
     return 1
   fi
 
@@ -64,11 +64,11 @@ check_node_version() {
   local major
   major=$(echo "$version" | sed 's/v//' | cut -d. -f1)
 
-  if [ "$major" -ge 18 ]; then
-    echo -e "  ${GREEN}✅ Node.js ${version} (>= 18 required)${RESET}"
+  if [ "$major" -ge 26 ]; then
+    echo -e "  ${GREEN}✅ Node.js ${version} (>= 26 required)${RESET}"
     return 0
   else
-    echo -e "  ${RED}❌ Node.js ${version} — version 18+ required${RESET}"
+    echo -e "  ${RED}❌ Node.js ${version} — version 26+ required${RESET}"
     echo -e "     ${DIM}Upgrade: https://nodejs.org${RESET}"
     return 1
   fi

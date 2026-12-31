@@ -1,6 +1,6 @@
 {
   "name": "@secops-squad/secops-squad-starter-kit",
-  "version": "0.1.1",
+  "version": "1.0.0-alpha.0",
   "description": "SecOps-focused AI team framework for Microsoft Security products",
   "main": "cli/index.js",
   "bin": {
@@ -11,7 +11,7 @@
     "init": "node cli/index.js init",
     "doctor": "node cli/index.js doctor",
     "test": "node --test \"lib/**/*.test.js\" \"cli/**/*.test.js\"",
-    "lint": "eslint cli/ lib/ --ext .ts,.js",
+    "lint": "eslint cli/ lib/",
     "validate:kql": "node cli/index.js kql validate"
   },
   "keywords": [
@@ -31,11 +31,16 @@
     "url": "git+https://github.com/x3nc0n/secops-squad-starter-kit.git"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=26"
   },
   "dependencies": {
-    "@azure/msal-node": "^3.8.10",
-    "@azure/msal-node-extensions": "^1.5.32",
+    "@azure/msal-node": "^7.2.5",
+    "@azure/msal-node-extensions": "^5.6.5",
     "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }

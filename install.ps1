@@ -123,7 +123,7 @@ function Ensure-Command {
 function Ensure-NodeVersion {
     <#
     .SYNOPSIS
-        Node.js requires extra version validation (>= 18).
+        Node.js requires extra version validation (>= 26).
     #>
     $nodeCmd = Get-Command "node" -ErrorAction SilentlyContinue
 
@@ -144,7 +144,7 @@ function Ensure-NodeVersion {
                 return $false
             }
         } else {
-            Write-Host "  [FAIL] Node.js 18+ is required" -ForegroundColor Red
+            Write-Host "  [FAIL] Node.js 26+ is required" -ForegroundColor Red
             Write-Host "     Install: https://nodejs.org" -ForegroundColor DarkGray
             return $false
         }
@@ -153,11 +153,11 @@ function Ensure-NodeVersion {
     $version = & node -v 2>&1
     $major = [int]($version -replace "^v" -split "\." | Select-Object -First 1)
 
-    if ($major -ge 18) {
-        Write-Host "  [OK] Node.js $version (>= 18 required)" -ForegroundColor Green
+    if ($major -ge 26) {
+        Write-Host "  [OK] Node.js $version (>= 26 required)" -ForegroundColor Green
         return $true
     } else {
-        Write-Host "  [FAIL] Node.js $version -- version 18+ required" -ForegroundColor Red
+        Write-Host "  [FAIL] Node.js $version -- version 26+ required" -ForegroundColor Red
         Write-Host "     Upgrade: https://nodejs.org" -ForegroundColor DarkGray
         return $false
     }
@@ -194,7 +194,7 @@ function Install-SecOpsSquad {
         $failed = $true
     }
 
-    # 2. Node.js 18+
+    # 2. Node.js 26+
     if (-not (Ensure-NodeVersion)) {
         $failed = $true
     }

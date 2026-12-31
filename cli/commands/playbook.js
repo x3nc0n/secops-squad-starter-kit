@@ -84,7 +84,7 @@ function checkAzCli() {
       stdio: ["pipe", "pipe", "pipe"],
     });
     return { ok: true };
-  } catch (err) {
+  } catch {
     // Check if az is even installed
     try {
       execSync("az --version", {
@@ -273,12 +273,12 @@ async function handleDeploy(args, rootDir) {
 
   console.log(`\n${c.cyan}Deploying...${c.reset}\n`);
   try {
-    const output = execSync(
+    execSync(
       `az deployment group create --resource-group ${resourceGroup} --template-file "${playbook.path}" --parameters ${Object.entries(paramValues).map(([k, v]) => `${k}="${v}"`).join(" ")}`,
       { encoding: "utf8", stdio: "inherit", timeout: 300000 }
     );
     console.log(`\n${c.green}✅ Deployment complete.${c.reset}\n`);
-  } catch (err) {
+  } catch {
     console.error(`\n${c.red}❌ Deployment failed.${c.reset}\n`);
     process.exit(1);
   }

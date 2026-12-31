@@ -6,7 +6,7 @@
 
 | Tool | Version | Required? | Purpose |
 |------|---------|-----------|---------|
-| **Node.js** | 18+ | ✅ Yes | Runtime for CLI and skill engine |
+| **Node.js** | 26+ | ✅ Yes | Runtime for CLI and skill engine |
 | **Git** | 2.x+ | ✅ Yes | Version control |
 | **GitHub CLI** (`gh`) | 2.x+ | Recommended | Issue creation, PR workflows |
 | **Azure CLI** (`az`) | 2.x+ | Optional | Sentinel workspace access, deployments |
@@ -244,7 +244,7 @@ You can edit this by hand to switch personas, add/remove products, or load custo
 
 **Q: `secops-squad` command not found**
 
-A: Make sure Node.js 18+ is installed and the npm package was installed globally or via npx:
+A: Make sure Node.js 26+ is installed and the npm package was installed globally or via npx:
 ```bash
 node --version  # should be v18.0.0 or later
 npx secops-squad status  # if not globally installed

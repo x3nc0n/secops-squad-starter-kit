@@ -186,7 +186,8 @@ describe('classifyPath — personal_paths WINS over framework_paths', () => {
     assert.equal(classifyPath('.squad/routing.md', MANIFEST), 'personal'));
 
   it('manifest without framework_exceptions key + scribe charter → personal (graceful backward-compat)', () => {
-    const { framework_exceptions: _dropped, ...manifestWithoutExceptions } = MANIFEST;
+    const manifestWithoutExceptions = { ...MANIFEST };
+    delete manifestWithoutExceptions.framework_exceptions;
     assert.equal(classifyPath('.squad/agents/scribe/charter.md', manifestWithoutExceptions), 'personal');
   });
 });

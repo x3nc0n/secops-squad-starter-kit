@@ -4,7 +4,7 @@ Node.js tools for the Microsoft Graph Security API (v1.0). The delegated inciden
 
 ## Requirements
 
-- **Node.js 18+** (uses native `fetch`)
+- **Node.js 26+** (uses native `fetch`)
 - Microsoft Entra app registration with appropriate permissions
 
 ## Delegated incident connection

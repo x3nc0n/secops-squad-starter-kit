@@ -1,7 +1,5 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
 const { install, uninstall } = require("../../lib/plugins/installer");
 const { listPlugins } = require("../../lib/plugins/index");
 const registry = require("../../lib/plugins/registry");

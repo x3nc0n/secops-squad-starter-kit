@@ -3,9 +3,11 @@
 [![Status](https://img.shields.io/badge/status-alpha-blueviolet)](#status)
 [![Skills](https://img.shields.io/badge/skills-847-blue)](SKILLS_CATALOG.md)
 [![Platform](https://img.shields.io/badge/platform-GitHub%20Copilot-blue)](#what-is-secops-squad)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-26+-green)](https://nodejs.org/)
 
 > ⚠️ **Alpha Software** — SecOps Squad is under active development. Skill schemas, CLI commands, and `.secops/` format may change between releases.
+
+**1.0.0-alpha.0 upgrade:** Node.js 26 or newer is required, including for existing installations and CI. The legacy Graph device-code client now defaults to delegated `SecurityIncident.Read.All` instead of a broad write scope; callers needing other permissions must specify `scopes`. See [CHANGELOG.md](CHANGELOG.md) for migration notes and limitations.
 
 ---
 
@@ -464,7 +466,7 @@ Yes. During <code>init</code>, you connect to your existing workspace. The start
 
 <details>
 <summary><b>Mac / Linux support?</b></summary>
-Yes. Use the <code>install.sh</code> one-liner. Requires Node.js 18+ and Git. The CLI and all skills are cross-platform.
+Yes. Use the <code>install.sh</code> one-liner. Requires Node.js 26+ and Git. The CLI and all skills are cross-platform.
 </details>
 
 <details>
