@@ -31,6 +31,9 @@ secops-squad <command> [options]
 | `init` | Set up a new secops-squad project | ✅ Implemented |
 | `init --secops` | Scaffold `.secops/` directory interactively | ✅ Implemented |
 | `doctor` | Check environment prerequisites | ✅ Implemented |
+| `connect` | Sign in as the operator for delegated Graph incident reads | ✅ Implemented |
+| `doctor --graph` | Verify the delegated Graph connection with a read-only incident request | ✅ Implemented |
+| `graph incidents` | Read all pages of active and in-progress incidents | ✅ Implemented |
 | `env [validate\|workspaces\|data-sources]` | Show/validate `.secops/` config | ✅ Implemented |
 | `skill [list\|add <name>]` | List and add skills | ✅ Implemented |
 | `persona [list\|switch <name>]` | Switch or inspect persona | ✅ Implemented |
@@ -49,6 +52,7 @@ secops-squad <command> [options]
 
 ## Related
 
+- [Delegated Graph connection setup](../lib/graph-security/README.md#delegated-incident-connection)
 - [lib/README.md](../lib/README.md) — Shared libraries used by the CLI
 - [lib/kql-validator/](../lib/kql-validator/) — KQL validation engine
 - [lib/plugins/](../lib/plugins/) — Plugin system
