@@ -6,6 +6,16 @@ const path = require("path");
 const fs = require("fs");
 
 const COMMANDS = {
+  connect: {
+    description: "Connect a delegated Microsoft Graph operator session",
+    usage: "secops connect --tenant <id> --client <id> [--account <username>] [--device-code]",
+    module: "./commands/graph.js",
+  },
+  graph: {
+    description: "Read incidents using the delegated Graph connector",
+    usage: "secops graph incidents --tenant <id> --client <id> [--account <username>]",
+    module: "./commands/graph.js",
+  },
   init: {
     description: "Set up a new secops-squad project",
     usage: "secops-squad init [--persona <name>] [--no-interactive] [--secops]",
@@ -119,7 +129,7 @@ async function handleCommand(command, args) {
   // Dispatch to real module if available
   if (cmd.module) {
     const mod = require(cmd.module);
-    await mod.run(args);
+    await mod.run(command === "connect" || command === "graph" ? [command, ...args] : args);
     return;
   }
 

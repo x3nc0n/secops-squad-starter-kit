@@ -4,7 +4,8 @@
   "description": "SecOps-focused AI team framework for Microsoft Security products",
   "main": "cli/index.js",
   "bin": {
-    "secops-squad": "cli/index.js"
+    "secops-squad": "cli/index.js",
+    "secops": "cli/index.js"
   },
   "scripts": {
     "init": "node cli/index.js init",
@@ -33,6 +34,8 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@azure/msal-node": "^3.8.10",
+    "@azure/msal-node-extensions": "^1.5.32",
     "js-yaml": "^4.1.1"
   }
 }

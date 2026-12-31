@@ -1,13 +1,35 @@
 # Graph Security API Library
 
-Zero-dependency Node.js library for the Microsoft Graph Security API (v1.0). Built for SOC automation — alert management, incident correlation, threat intelligence, and security posture tracking.
+Node.js tools for the Microsoft Graph Security API (v1.0). The delegated incident connector uses MSAL and a platform-secured cache; the legacy client uses native `fetch`.
 
 ## Requirements
 
 - **Node.js 18+** (uses native `fetch`)
-- Azure AD app registration with appropriate permissions
+- Microsoft Entra app registration with appropriate permissions
 
-## Authentication Setup
+## Delegated incident connection
+
+The operator must run sign-in **in their own terminal**, not through an agent or chat. Register a public client app in the target tenant, add the Microsoft Graph **delegated** `SecurityIncident.Read.All` permission, grant any required admin consent, and configure a mobile/desktop `http://localhost` redirect URI. The user also needs a supported role such as Security Reader or Security Operator. A role does not replace Graph permission or consent. No client secret is needed.
+
+```powershell
+secops connect --tenant <tenant-guid> --client <public-client-guid>
+secops doctor --graph --tenant <tenant-guid> --client <public-client-guid>
+secops graph incidents --tenant <tenant-guid> --client <public-client-guid>
+```
+
+Alternatively set `SECOPS_GRAPH_TENANT_ID` and `SECOPS_GRAPH_CLIENT_ID` in each session. If several cached accounts match, use `--account <username>` or `SECOPS_GRAPH_ACCOUNT` to select one; the same tenant, client and account must be used for subsequent commands. The connector does not assume Azure CLI or PowerShell Graph sessions share its scopes. Sign-in first attempts silent reuse of this app's matching session; use `--reauthenticate` to force a browser sign-in. Device code is an explicit fallback (`secops connect --device-code`) only where tenant policy allows it. Complete any sign-in directly; never paste codes or tokens into chat.
+
+Doctor checks the MSAL account and returned scopes, then calls the incident API with `$top=1`. A 403 can indicate missing consent, role or policy; a 401 can indicate a Conditional Access claims challenge. Check the tenant's sign-in logs for the precise cause. The connector does not automatically process Graph claims challenges, so an interactive reauthentication might not resolve every policy. A successful check is not a guarantee of continued access.
+
+`secops graph incidents` is the agent-facing read-only operation. It returns incident data, not bearer tokens, includes `active` and `inProgress`, and follows Graph pagination. It is currently limited to the public Microsoft cloud and incident reads; other operations need separately scoped implementation and consent. The cache uses Windows DPAPI for the current user, macOS Keychain, or Linux Secret Service; it does not fall back to plaintext. The secure store must be available to each process. Credentials are scoped to the OS user, **not isolated from other processes running as that user**: only run trusted agents and software under that account. The CLI intentionally requires explicit tenant and client identification, avoiding accidental reuse across tenants.
+
+Unattended jobs should use explicitly configured managed identity, separately from this operator session. The legacy `createClient` APIs below return or use bearer tokens in-process and are not the agent-facing connector.
+
+References: [List incidents and supported roles](https://learn.microsoft.com/en-us/graph/api/security-list-incidents?view=graph-rest-1.0), [MSAL Node secure caching](https://learn.microsoft.com/en-us/entra/msal/javascript/node/extensions), [delegated authorization](https://learn.microsoft.com/en-us/graph/auth/auth-concepts).
+
+## Legacy app-only authentication setup
+
+Use app-only credentials only when an unattended workload explicitly needs them; they do not represent the signed-in operator. Grant only the permissions required for the workload.
 
 ### App Registration (Azure Portal)
 
@@ -171,7 +193,7 @@ const client = createClient({ authMethod: 'managedIdentity' });
 
 Works automatically on Azure VMs, App Service, Functions, Container Instances, and AKS.
 
-### Device Code — Interactive CLI usage
+### Legacy Device Code — In-process usage
 
 ```javascript
 const client = createClient({
@@ -181,7 +203,7 @@ const client = createClient({
 });
 ```
 
-Prints a device code and URL. User authenticates in a browser while the client polls for completion.
+This legacy client returns tokens to the calling process and caches them only in memory. It defaults to `SecurityIncident.Read.All`; set `scopes` explicitly for a different task. Prefer the delegated connector above for agents.
 
 ### Pre-acquired Token — Testing or external token management
 

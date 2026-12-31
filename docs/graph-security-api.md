@@ -1,19 +1,21 @@
 # Graph Security API Library Guide
 
-The **Graph Security API Library** is a zero-dependency Node.js client for Microsoft Graph Security v1.0. Use it to automate alert management, incident correlation, threat intelligence, and security posture tracking.
+The **Graph Security API Library** provides Node.js tools for Microsoft Graph Security v1.0. For operator-led incident triage, use the [delegated connector](../lib/graph-security/README.md#delegated-incident-connection), which uses MSAL and a secure persistent cache. The older in-process client described below is separate and can expose bearer tokens to its caller.
 
 **Key features:**
 - ✅ **4 modules**: alerts, incidents, threat-intelligence, secure-score
 - ✅ **3 authentication flows**: Client credentials (app-only), Managed Identity, Device Code
 - ✅ **Structured errors**: Never throws; returns `{ok, data?, error?}` format
-- ✅ **Zero dependencies**: Uses native Node.js `fetch` API
+- ✅ **Native HTTP**: The legacy client uses Node.js `fetch`
 - ✅ **Rate-limit aware**: Auto-retries with exponential backoff
 
 **Location:** [`lib/graph-security/`](../lib/graph-security/)
 
 ---
 
-## Setup: App Registration
+## Legacy setup: app-only app registration
+
+This section is for explicitly configured unattended app-only use, not delegated operator access. Choose only the application permissions needed for the workload.
 
 Before using the library, register your app in Azure AD:
 
@@ -27,7 +29,7 @@ Before using the library, register your app in Azure AD:
 ### Step 2: Grant API Permissions
 1. In the new app, click **API Permissions**
 2. Click **+ Add a permission → Microsoft Graph**
-3. Select **Application permissions** (not Delegated)
+3. Select **Application permissions** for this unattended app-only example
 4. Add:
    - `SecurityEvents.ReadWrite.All` — alerts, incidents
    - `ThreatIndicators.ReadWrite.OwnedBy` — threat intelligence
@@ -93,7 +95,7 @@ const alerts = await client.alerts.listAlerts();
 2. Assign the same permissions (SecurityEvents.ReadWrite.All, etc.) to the managed identity
 3. No credentials needed — Azure handles auth automatically
 
-### 3. Device Code — Interactive CLI
+### 3. Legacy Device Code — In-process only
 
 Best for: Local development, one-off scripts, manual testing
 
@@ -109,7 +111,7 @@ const client = createClient({
 const alerts = await client.alerts.listAlerts();
 ```
 
-The user opens the URL in a browser, enters the code, and authenticates. The client polls until complete.
+This legacy flow exposes tokens to the calling process and defaults to `SecurityIncident.Read.All`; pass `scopes` for another task. For agent-facing incident triage use the delegated connector instead, with interactive sign-in in the operator's terminal.
 
 ### 4. Pre-Acquired Token — Testing & External Token Management
 

@@ -402,7 +402,7 @@ function checkKqlTemplates(rootDir) {
   };
 }
 
-function run() {
+async function run(args = []) {
   const rootDir = process.cwd();
 
   console.log(`\n${c.cyan}${c.bold}secops-squad doctor${c.reset}`);
@@ -424,6 +424,21 @@ function run() {
 
   let failCount = 0;
   let warnCount = 0;
+
+  if (args.includes("--graph") || process.env.SECOPS_GRAPH_TENANT_ID || process.env.SECOPS_GRAPH_CLIENT_ID) {
+    try {
+      const { parseOptions } = require("./graph");
+      const { runOperation } = require("../../lib/graph-security/delegated");
+      const config = parseOptions(args);
+      if (config.deviceCode || config.reauthenticate) throw new Error("Doctor never starts an interactive sign-in.");
+      const result = await runOperation(config, "doctor");
+      checks.push({ status: "pass", message: `Graph: tenant ${result.tenantId}, account ${result.account}; SecurityIncident.Read.All and incident read verified` });
+    } catch (error) {
+      checks.push({ status: "fail", message: `Graph: ${error.message}` });
+    }
+  } else {
+    checks.push({ status: "warn", message: "Graph connection not checked. Run secops doctor --graph after connecting." });
+  }
 
   for (const check of checks) {
     const icon =

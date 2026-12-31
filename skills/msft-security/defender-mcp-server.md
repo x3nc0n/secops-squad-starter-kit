@@ -348,9 +348,9 @@ def create_custom_detection(token, rule):
 GRAPH_BASE = "https://graph.microsoft.com/v1.0/security"
 
 def get_active_incidents(token, severity=None, top=25):
-    """Get active incidents from unified XDR queue."""
+    """Get active and in-progress incidents from unified XDR queue."""
     url = f"{GRAPH_BASE}/incidents?$top={top}&$orderby=createdDateTime desc"
-    url += "&$filter=status eq 'active'"
+    url += "&$filter=(status eq 'active' or status eq 'inProgress')"
     if severity:
         url += f" and severity eq '{severity}'"
     response = requests.get(url, headers={"Authorization": f"Bearer {token}"})
@@ -676,7 +676,7 @@ def auto_triage_alert(token, alert_id):
 
     # Step 3: Check for related incidents in XDR
     incidents = requests.get(
-        f"{GRAPH_BASE}/incidents?$filter=status eq 'active'"
+        f"{GRAPH_BASE}/incidents?$filter=status eq 'active' or status eq 'inProgress'"
         f"&$top=5&$orderby=createdDateTime desc",
         headers={"Authorization": f"Bearer {token}"}
     ).json().get("value", [])

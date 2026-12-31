@@ -90,6 +90,8 @@ Help me connect my Sentinel workspace.
 
 The agent walks you through Azure login, workspace discovery, and GitHub CLI auth interactively — nothing needs to be set up in advance. No Azure subscription? That's fine — detection engineering skills, threat model templates, and KQL learning work offline.
 
+For delegated Microsoft Graph incident triage, the operator can sign in locally with `secops connect`, then use `secops doctor --graph` and `secops graph incidents`. This requires a tenant-owned public client app and delegated consent; see [Graph connection setup](lib/graph-security/README.md#delegated-incident-connection). Agents should call the incident command, not handle access tokens or authentication codes.
+
 Once connected, try:
 
 ```
@@ -168,6 +170,9 @@ This command syncs only the framework files listed in [`cli/framework-manifest.j
 | `secops-squad init` | Set up a new secops-squad project with persona selection |
 | `secops-squad init --secops` | Scaffold `.secops/` directory interactively |
 | `secops-squad doctor` | Check environment prerequisites (Node.js, Git, Azure CLI, `.secops/` config) |
+| `secops connect` | Sign in as the operator for delegated incident reads |
+| `secops doctor --graph` | Verify delegated identity, permission and an incident read |
+| `secops graph incidents` | Read active and in-progress incidents |
 | `secops-squad env [validate\|workspaces\|data-sources]` | Show or validate `.secops/` configuration |
 | `secops-squad skill [list\|add <name>]` | List available skills or add a skill to your project |
 | `secops-squad persona [list\|switch <name>]` | List personas or switch the active persona |
